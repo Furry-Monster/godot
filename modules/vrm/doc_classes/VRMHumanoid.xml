@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<class name="VRMHumanoid" inherits="Resource" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="../../../doc/class.xsd">
+	<brief_description>
+		Maps VRM humanoid bone names to skeleton bone names.
+	</brief_description>
+	<description>
+		Stores the mapping between VRM 1.0 humanoid bone names (e.g. "hips", "spine", "head") and the actual bone names in a [Skeleton3D]. Created automatically during VRM import from the VRMC_vrm humanoid extension data.
+	</description>
+	<tutorials>
+	</tutorials>
+	<methods>
+		<method name="set_bone">
+			<return type="void" />
+			<param index="0" name="vrm_bone" type="StringName" />
+			<param index="1" name="skeleton_bone" type="String" />
+			<description>
+				Sets the skeleton bone name for a given VRM bone name.
+			</description>
+		</method>
+		<method name="get_bone">
+			<return type="String" />
+			<param index="0" name="vrm_bone" type="StringName" />
+			<description>
+				Returns the skeleton bone name for a given VRM bone name, or an empty string if not mapped.
+			</description>
+		</method>
+		<method name="has_bone">
+			<return type="bool" />
+			<param index="0" name="vrm_bone" type="StringName" />
+			<description>
+				Returns whether a VRM bone name has a mapping.
+			</description>
+		</method>
+		<method name="get_bone_index">
+			<return type="int" />
+			<param index="0" name="skeleton" type="Skeleton3D" />
+			<param index="1" name="vrm_bone" type="StringName" />
+			<description>
+				Returns the bone index in the given skeleton for a VRM bone name, or -1 if not found.
+			</description>
+		</method>
+		<method name="get_mapped_bones">
+			<return type="PackedStringArray" />
+			<description>
+				Returns all VRM bone names that have mappings.
+			</description>
+		</method>
+	</methods>
+	<members>
+		<member name="bone_mapping" type="Dictionary" setter="set_bone_mapping" getter="get_bone_mapping" default="{}">
+			Dictionary mapping VRM bone names to skeleton bone names.
+		</member>
+	</members>
+</class>

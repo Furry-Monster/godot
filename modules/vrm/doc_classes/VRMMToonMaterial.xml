@@ -1,0 +1,77 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<class name="VRMMToonMaterial" inherits="ShaderMaterial" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="../../../doc/class.xsd">
+	<brief_description>
+		MToon toon shader material for VRM models.
+	</brief_description>
+	<description>
+		Implements the VRMC_materials_mtoon shader as a [ShaderMaterial] wrapper. Provides toon-style rendering with lit/shade colors, rim lighting, matcap, emission, and outline support. Created automatically when importing VRM files that use MToon materials.
+	</description>
+	<tutorials>
+	</tutorials>
+	<methods>
+	</methods>
+	<members>
+		<member name="transparent_mode" type="int" setter="set_transparent_mode" getter="get_transparent_mode" enum="VRMMToonMaterial.TransparentMode" default="0">
+			The transparency mode for this material.
+		</member>
+		<member name="alpha_cutoff" type="float" setter="set_alpha_cutoff" getter="get_alpha_cutoff" default="0.5">
+			Alpha cutoff threshold for cutout transparency mode.
+		</member>
+		<member name="lit_color" type="Color" setter="set_lit_color" getter="get_lit_color" default="Color(1, 1, 1, 1)">
+			The base lit color.
+		</member>
+		<member name="lit_texture" type="Texture2D" setter="set_lit_texture" getter="get_lit_texture">
+			The base lit texture.
+		</member>
+		<member name="shade_color" type="Color" setter="set_shade_color" getter="get_shade_color" default="Color(0.9, 0.9, 0.9, 1)">
+			The shade color used in shadowed areas.
+		</member>
+		<member name="shade_texture" type="Texture2D" setter="set_shade_texture" getter="get_shade_texture">
+			The shade texture.
+		</member>
+		<member name="shading_shift" type="float" setter="set_shading_shift" getter="get_shading_shift" default="0.0">
+			Shifts the shading boundary between lit and shade.
+		</member>
+		<member name="shading_toony" type="float" setter="set_shading_toony" getter="get_shading_toony" default="0.9">
+			Controls the sharpness of the toon shading boundary.
+		</member>
+		<member name="rim_color" type="Color" setter="set_rim_color" getter="get_rim_color" default="Color(0, 0, 0, 1)">
+			Rim light color.
+		</member>
+		<member name="rim_fresnel_power" type="float" setter="set_rim_fresnel_power" getter="get_rim_fresnel_power" default="1.0">
+			Fresnel power for rim lighting.
+		</member>
+		<member name="emission_color" type="Color" setter="set_emission_color" getter="get_emission_color" default="Color(0, 0, 0, 1)">
+			Emission color.
+		</member>
+		<member name="outline_width_mode" type="int" setter="set_outline_width_mode" getter="get_outline_width_mode" enum="VRMMToonMaterial.OutlineWidthMode" default="0">
+			The outline width calculation mode.
+		</member>
+		<member name="outline_width" type="float" setter="set_outline_width" getter="get_outline_width" default="0.0">
+			Outline width.
+		</member>
+		<member name="outline_color" type="Color" setter="set_outline_color" getter="get_outline_color" default="Color(0, 0, 0, 1)">
+			Outline color.
+		</member>
+	</members>
+	<constants>
+		<constant name="TRANSPARENT_MODE_OPAQUE" value="0" enum="TransparentMode">
+			Fully opaque rendering.
+		</constant>
+		<constant name="TRANSPARENT_MODE_CUTOUT" value="1" enum="TransparentMode">
+			Alpha cutout transparency.
+		</constant>
+		<constant name="TRANSPARENT_MODE_TRANSPARENT" value="2" enum="TransparentMode">
+			Alpha blend transparency.
+		</constant>
+		<constant name="OUTLINE_WIDTH_NONE" value="0" enum="OutlineWidthMode">
+			No outline.
+		</constant>
+		<constant name="OUTLINE_WIDTH_WORLD_COORDINATES" value="1" enum="OutlineWidthMode">
+			Outline width in world coordinates.
+		</constant>
+		<constant name="OUTLINE_WIDTH_SCREEN_COORDINATES" value="2" enum="OutlineWidthMode">
+			Outline width in screen coordinates.
+		</constant>
+	</constants>
+</class>

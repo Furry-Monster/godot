@@ -1,0 +1,77 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<class name="VRMExpression" inherits="Resource" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="../../../doc/class.xsd">
+	<brief_description>
+		Defines a VRM facial expression or blend shape group.
+	</brief_description>
+	<description>
+		Represents a single VRM 1.0 expression, containing morph target binds, material color binds, and texture transform binds. Expressions can be preset types (happy, angry, blink, etc.) or custom. They are applied by [VRMTopLevel] to drive blend shapes on [MeshInstance3D] nodes.
+	</description>
+	<tutorials>
+	</tutorials>
+	<methods>
+		<method name="add_morph_target_bind">
+			<return type="void" />
+			<param index="0" name="node" type="NodePath" />
+			<param index="1" name="index" type="int" />
+			<param index="2" name="weight" type="float" />
+			<description>
+				Adds a morph target bind entry.
+			</description>
+		</method>
+		<method name="add_material_color_bind">
+			<return type="void" />
+			<param index="0" name="material_index" type="int" />
+			<param index="1" name="property" type="String" />
+			<param index="2" name="value" type="Color" />
+			<description>
+				Adds a material color bind entry.
+			</description>
+		</method>
+		<method name="add_texture_transform_bind">
+			<return type="void" />
+			<param index="0" name="material_index" type="int" />
+			<param index="1" name="offset" type="Vector2" />
+			<param index="2" name="scale" type="Vector2" />
+			<description>
+				Adds a texture transform bind entry.
+			</description>
+		</method>
+	</methods>
+	<members>
+		<member name="expression_name" type="String" setter="set_expression_name" getter="get_expression_name" default="&quot;&quot;">
+			The name of this expression.
+		</member>
+		<member name="is_binary" type="bool" setter="set_is_binary" getter="get_is_binary" default="false">
+			If true, the expression weight snaps to 0 or 1 instead of blending smoothly.
+		</member>
+		<member name="override_blink" type="int" setter="set_override_blink" getter="get_override_blink" enum="VRMExpression.OverrideType" default="0">
+			How this expression overrides blink expressions.
+		</member>
+		<member name="override_look_at" type="int" setter="set_override_look_at" getter="get_override_look_at" enum="VRMExpression.OverrideType" default="0">
+			How this expression overrides look-at expressions.
+		</member>
+		<member name="override_mouth" type="int" setter="set_override_mouth" getter="get_override_mouth" enum="VRMExpression.OverrideType" default="0">
+			How this expression overrides mouth expressions.
+		</member>
+		<member name="morph_target_binds" type="Array" setter="set_morph_target_binds" getter="get_morph_target_binds" default="[]">
+			Array of morph target bind dictionaries with keys: node, index, weight.
+		</member>
+		<member name="material_color_binds" type="Array" setter="set_material_color_binds" getter="get_material_color_binds" default="[]">
+			Array of material color bind dictionaries.
+		</member>
+		<member name="texture_transform_binds" type="Array" setter="set_texture_transform_binds" getter="get_texture_transform_binds" default="[]">
+			Array of texture transform bind dictionaries.
+		</member>
+	</members>
+	<constants>
+		<constant name="OVERRIDE_NONE" value="0" enum="OverrideType">
+			No override.
+		</constant>
+		<constant name="OVERRIDE_BLOCK" value="1" enum="OverrideType">
+			Block the overridden expression entirely.
+		</constant>
+		<constant name="OVERRIDE_BLEND" value="2" enum="OverrideType">
+			Blend the overridden expression.
+		</constant>
+	</constants>
+</class>

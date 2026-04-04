@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<class name="GLTFDocumentExtensionVRM" inherits="GLTFDocumentExtension" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="../../../doc/class.xsd">
+	<brief_description>
+		glTF extension for importing VRM 1.0 avatar models.
+	</brief_description>
+	<description>
+		Extends the glTF document pipeline to handle VRM 1.0 files (.vrm). Parses VRMC_vrm (metadata, humanoid bones, expressions), VRMC_springBone, VRMC_node_constraint, and VRMC_materials_mtoon extensions. Automatically registered when the VRM module is enabled.
+	</description>
+	<tutorials>
+	</tutorials>
+	<methods>
+	</methods>
+</class>

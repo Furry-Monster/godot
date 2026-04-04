@@ -1,0 +1,104 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<class name="VRMMeta" inherits="Resource" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="../../../doc/class.xsd">
+	<brief_description>
+		Holds VRM 1.0 model metadata and license information.
+	</brief_description>
+	<description>
+		Contains metadata from the VRMC_vrm extension's meta object, including author information, license permissions, and thumbnail image. This resource is created automatically when importing a VRM file.
+	</description>
+	<tutorials>
+	</tutorials>
+	<methods>
+	</methods>
+	<members>
+		<member name="vrm_name" type="String" setter="set_vrm_name" getter="get_vrm_name" default="&quot;&quot;">
+			The name of the VRM model.
+		</member>
+		<member name="version" type="String" setter="set_version" getter="get_version" default="&quot;&quot;">
+			The version of the VRM model.
+		</member>
+		<member name="spec_version" type="String" setter="set_spec_version" getter="get_spec_version" default="&quot;&quot;">
+			The VRM specification version (e.g. "1.0").
+		</member>
+		<member name="authors" type="PackedStringArray" setter="set_authors" getter="get_authors" default="PackedStringArray()">
+			The list of authors of the model.
+		</member>
+		<member name="copyright_information" type="String" setter="set_copyright_information" getter="get_copyright_information" default="&quot;&quot;">
+			Copyright information for the model.
+		</member>
+		<member name="contact_information" type="String" setter="set_contact_information" getter="get_contact_information" default="&quot;&quot;">
+			Contact information for the author.
+		</member>
+		<member name="references" type="PackedStringArray" setter="set_references" getter="get_references" default="PackedStringArray()">
+			Reference URLs or documents.
+		</member>
+		<member name="third_party_licenses" type="String" setter="set_third_party_licenses" getter="get_third_party_licenses" default="&quot;&quot;">
+			Third-party license information.
+		</member>
+		<member name="thumbnail_image" type="Texture2D" setter="set_thumbnail_image" getter="get_thumbnail_image">
+			Thumbnail image for the model.
+		</member>
+		<member name="avatar_permission" type="int" setter="set_avatar_permission" getter="get_avatar_permission" enum="VRMMeta.AvatarPermission" default="0">
+			Who is allowed to use this avatar.
+		</member>
+		<member name="allow_excessively_violent_usage" type="bool" setter="set_allow_excessively_violent_usage" getter="get_allow_excessively_violent_usage" default="false">
+			Whether excessively violent usage is allowed.
+		</member>
+		<member name="allow_excessively_sexual_usage" type="bool" setter="set_allow_excessively_sexual_usage" getter="get_allow_excessively_sexual_usage" default="false">
+			Whether excessively sexual usage is allowed.
+		</member>
+		<member name="commercial_usage" type="int" setter="set_commercial_usage" getter="get_commercial_usage" enum="VRMMeta.CommercialUsage" default="0">
+			Allowed commercial usage scope.
+		</member>
+		<member name="allow_political_or_religious_usage" type="bool" setter="set_allow_political_or_religious_usage" getter="get_allow_political_or_religious_usage" default="false">
+			Whether political or religious usage is allowed.
+		</member>
+		<member name="allow_antisocial_or_hate_usage" type="bool" setter="set_allow_antisocial_or_hate_usage" getter="get_allow_antisocial_or_hate_usage" default="false">
+			Whether antisocial or hate usage is allowed.
+		</member>
+		<member name="credit_notation" type="int" setter="set_credit_notation" getter="get_credit_notation" enum="VRMMeta.CreditNotation" default="0">
+			Whether credit notation is required.
+		</member>
+		<member name="modification" type="int" setter="set_modification" getter="get_modification" enum="VRMMeta.Modification" default="0">
+			Allowed modification scope.
+		</member>
+		<member name="other_license_url" type="String" setter="set_other_license_url" getter="get_other_license_url" default="&quot;&quot;">
+			URL to other license information.
+		</member>
+	</members>
+	<constants>
+		<constant name="AVATAR_PERMISSION_ONLY_AUTHOR" value="0" enum="AvatarPermission">
+			Only the author is allowed to use this avatar.
+		</constant>
+		<constant name="AVATAR_PERMISSION_ONLY_SEPARATELY_LICENSED_PERSON" value="1" enum="AvatarPermission">
+			Only separately licensed persons may use this avatar.
+		</constant>
+		<constant name="AVATAR_PERMISSION_EVERYONE" value="2" enum="AvatarPermission">
+			Everyone is allowed to use this avatar.
+		</constant>
+		<constant name="COMMERCIAL_USAGE_PERSONAL_NON_PROFIT" value="0" enum="CommercialUsage">
+			Only personal non-profit use is allowed.
+		</constant>
+		<constant name="COMMERCIAL_USAGE_PERSONAL_PROFIT" value="1" enum="CommercialUsage">
+			Personal profit use is allowed.
+		</constant>
+		<constant name="COMMERCIAL_USAGE_CORPORATION" value="2" enum="CommercialUsage">
+			Corporate commercial use is allowed.
+		</constant>
+		<constant name="CREDIT_NOTATION_REQUIRED" value="0" enum="CreditNotation">
+			Credit notation is required.
+		</constant>
+		<constant name="CREDIT_NOTATION_UNNECESSARY" value="1" enum="CreditNotation">
+			Credit notation is unnecessary.
+		</constant>
+		<constant name="MODIFICATION_PROHIBITED" value="0" enum="Modification">
+			Modification is prohibited.
+		</constant>
+		<constant name="MODIFICATION_ALLOW_MODIFICATION" value="1" enum="Modification">
+			Modification is allowed.
+		</constant>
+		<constant name="MODIFICATION_ALLOW_MODIFICATION_REDISTRIBUTION" value="2" enum="Modification">
+			Modification and redistribution are allowed.
+		</constant>
+	</constants>
+</class>

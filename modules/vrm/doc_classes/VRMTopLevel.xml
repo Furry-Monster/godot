@@ -1,0 +1,73 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<class name="VRMTopLevel" inherits="Node3D" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="../../../doc/class.xsd">
+	<brief_description>
+		Top-level node for VRM avatar data.
+	</brief_description>
+	<description>
+		Acts as a container for VRM model data including metadata, humanoid bone mapping, and expressions. Added as a child of the scene root when importing a VRM file. Use [method set_expression_weight] and [method apply_expressions] to drive facial expressions at runtime.
+	</description>
+	<tutorials>
+	</tutorials>
+	<methods>
+		<method name="add_expression">
+			<return type="void" />
+			<param index="0" name="name" type="StringName" />
+			<param index="1" name="expression" type="VRMExpression" />
+			<description>
+				Adds an expression with the given name.
+			</description>
+		</method>
+		<method name="get_expression">
+			<return type="VRMExpression" />
+			<param index="0" name="name" type="StringName" />
+			<description>
+				Returns the expression with the given name, or null if not found.
+			</description>
+		</method>
+		<method name="has_expression">
+			<return type="bool" />
+			<param index="0" name="name" type="StringName" />
+			<description>
+				Returns whether an expression with the given name exists.
+			</description>
+		</method>
+		<method name="get_expression_names">
+			<return type="PackedStringArray" />
+			<description>
+				Returns the names of all registered expressions.
+			</description>
+		</method>
+		<method name="set_expression_weight">
+			<return type="void" />
+			<param index="0" name="name" type="StringName" />
+			<param index="1" name="weight" type="float" />
+			<description>
+				Sets the weight of an expression (0.0 to 1.0). Call [method apply_expressions] afterward to update blend shapes.
+			</description>
+		</method>
+		<method name="get_expression_weight">
+			<return type="float" />
+			<param index="0" name="name" type="StringName" />
+			<description>
+				Returns the current weight of the named expression.
+			</description>
+		</method>
+		<method name="apply_expressions">
+			<return type="void" />
+			<description>
+				Applies all expression weights to the associated mesh blend shapes.
+			</description>
+		</method>
+	</methods>
+	<members>
+		<member name="vrm_meta" type="VRMMeta" setter="set_vrm_meta" getter="get_vrm_meta">
+			The VRM model metadata resource.
+		</member>
+		<member name="vrm_humanoid" type="VRMHumanoid" setter="set_vrm_humanoid" getter="get_vrm_humanoid">
+			The VRM humanoid bone mapping resource.
+		</member>
+		<member name="expressions" type="Dictionary" setter="set_expressions" getter="get_expressions" default="{}">
+			Dictionary of expression name to [VRMExpression] resource.
+		</member>
+	</members>
+</class>
